@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b10" />
+  <title>GemDrop Tetris</title>
+
+  <!-- Social preview -->
+  <meta property="og:title" content="GemDrop Tetris" />
+  <meta property="og:description" content="A mobile-friendly Tetris-style game with variants, music, and local highscores." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/variant_reference.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b10'/%3E%3Cpath d='M20 14h24v12H20zM20 28h12v22H20zM32 40h12v10H32z' fill='%23f5d90a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- MENU -->
+    <section class="screen screen--active" id="screenMenu" aria-label="Main menu">
+      <header class="menuHeader">
+        <div class="brand">
+          <div class="brandMark" aria-hidden="true"></div>
+          <div class="brandText">
+            <div class="title">GemDrop</div>
+            <div class="subtitle">Tetris-style blocks for web & mobile</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="menuContent">
+        <div class="card">
+          <h2>Choose a variant</h2>
+          <div class="variants" role="radiogroup" aria-label="Block variant">
+            <label class="variantCard">
+              <input type="radio" name="variant" value="classic" checked />
+              <div class="variantPreview variantPreview--classic" aria-hidden="true"></div>
+              <div class="variantMeta">
+                <div class="variantName">Classic</div>
+                <div class="variantDesc">Solid colors, clean grid.</div>
+              </div>
+            </label>
+
+            <label class="variantCard">
+              <input type="radio" name="variant" value="gems" />
+              <div class="variantPreview variantPreview--gems" aria-hidden="true"></div>
+              <div class="variantMeta">
+                <div class="variantName">Gemstones</div>
+                <div class="variantDesc">Uses your beveled gem tiles.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="row">
+            <button class="btn btn--primary" id="btnStart">Start</button>
+            <button class="btn" id="btnHow">How to play</button>
+          <button class="btn" id="btnSettings" type="button">Settings</button>
+          </div>
+
+          <div class="menuStats">
+            <div class="stat">
+              <div class="statLabel">Highscore</div>
+              <div class="statValue" id="menuHighscore">0</div>
+            </div>
+            <div class="stat">
+              <div class="statLabel">Best Lines</div>
+              <div class="statValue" id="menuBestLines">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Music</h2>
+          <p class="muted">You can replace the audio files in <code>assets/audio</code> with your own tracks.</p>
+          <div class="audioRow">
+            <div class="audioBlock">
+              <div class="audioLabel">Menu music</div>
+              <audio id="audioMenu" controls loop preload="auto">
+                <source src="assets/audio/menu.mp3" type="audio/wav" />
+              </audio>
+            </div>
+            <div class="audioBlock">
+              <div class="audioLabel">Game music</div>
+              <audio id="audioGame" controls loop preload="auto">
+                <source src="assets/audio/game.mp3" type="audio/wav" />
+              </audio>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer">
+        <div>© <span id="year"></span> GemDrop • Built in HTML/CSS/JS</div>
+      </footer>
+    </section>
+
+    <!-- GAME -->
+    <section class="screen" id="screenGame" aria-label="Game">
+      <header class="topBar">
+        <button class="btn btn--icon" id="btnBack" title="Back to menu">←</button>
+        <div class="topBarTitle">
+          <div class="topBarName">GemDrop</div>
+          <div class="topBarMeta"><span id="variantLabel">Classic</span> • <span id="pauseHint">Press P to pause</span></div>
+        </div>
+        <button class="btn btn--icon" id="btnPause" title="Pause">⏸</button>
+      </header>
+
+      <main class="gameLayout">
+        <div class="boardWrap">
+          <canvas id="gameCanvas" width="360" height="720" aria-label="Tetris board"></canvas>
+
+          <div class="touchHint" id="touchHint">
+            <div><b>Tap</b> rotate</div>
+            <div><b>Double tap</b> hard drop</div>
+            <div><b>Swipe</b> move</div>
+          </div>
+
+          <div class="overlay" id="overlay" hidden>
+            <div class="overlayCard">
+              <h2 id="overlayTitle">Paused</h2>
+              <p class="muted" id="overlayText">Press P to resume.</p>
+              <div class="row">
+                <button class="btn btn--primary" id="btnResume">Resume</button>
+                <button class="btn" id="btnRestart">Restart</button>
+              </div>
+              <div class="row">
+                <button class="btn btn--ghost" id="btnMenu">Main Menu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="hudSection" aria-label="HUD">
+<div class="panelCard">
+            
+            <div class="hudCompact">
+              <div class="hudStats">
+        <div class="panelRow">
+              <div class="panelStat">
+                <div class="panelLabel">Score</div>
+                <div class="panelValue" id="score">0</div>
+              </div>
+              <div class="panelStat">
+                <div class="panelLabel">High</div>
+                <div class="panelValue" id="highscore">0</div>
+              </div>
+            </div>
+
+            <div class="panelRow">
+              <div class="panelStat">
+                <div class="panelLabel">Level</div>
+                <div class="panelValue" id="level">1</div>
+              </div>
+              <div class="panelStat">
+                <div class="panelLabel">Lines</div>
+                <div class="panelValue" id="lines">0</div>
+              </div>
+            </div>
+
+            
+              </div>
+              <div class="hudNext" aria-label="Next piece">
+                <div class="hudNextLabel">Next</div>
+                <canvas id="nextCanvas" width="160" height="160" aria-label="Next piece preview"></canvas>
+              </div>
+            </div>
+        <div class="miniTitle">Controls</div>
+            <ul class="controlsList">
+              <li><b>←/→</b> Move</li>
+              <li><b>↓</b> Soft drop</li>
+              <li><b>↑</b> Rotate</li>
+              <li><b>Space</b> Hard drop</li>
+              <li><b>P</b> Pause</li>
+            </ul>
+          </div>
+
+          <!-- Optional on-screen buttons (helps accessibility & mobile) -->
+        </section>
+
+        <section class="controlSection" aria-label="Controls">
+<div class="panelCard mobileControls" aria-label="On-screen controls">
+            <button class="ctl" id="ctlLeft">◀</button>
+            <button class="ctl" id="ctlRotate">⤾</button>
+            <button class="ctl" id="ctlRight">▶</button>
+            <button class="ctl" id="ctlDown">▼</button>
+            <button class="ctl ctl--wide" id="ctlDrop">DROP</button>
+          </div>
+        </section>
+      </main>
+    </section>
+  </div>
+
+  <div class="modal" id="howModal" hidden>
+    <div class="modalCard">
+      <h2>How to play</h2>
+      <p>Clear lines by filling a row with blocks. Each cleared line scores points. Speed increases as you level up.</p>
+      <div class="grid2">
+        <div>
+          <h3>Desktop</h3>
+          <ul>
+            <li>← / →: move</li>
+            <li>↑: rotate</li>
+            <li>↓: soft drop</li>
+            <li>Space: hard drop</li>
+            <li>P: pause</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Mobile</h3>
+          <ul>
+            <li>Tap: rotate</li>
+            <li>Double tap: hard drop</li>
+            <li>Swipe left/right: move</li>
+            <li>Swipe down: soft drop</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn btn--primary" id="btnCloseHow">Got it</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SFX (replaceable) -->
+  <audio id="sfxClear" preload="auto">
+    <source src="assets/audio/clear.wav" type="audio/wav" />
+  </audio>
+  <audio id="sfxLock" preload="auto">
+    <source src="assets/audio/lock.wav" type="audio/wav" />
+  </audio>
+  <audio id="sfxGameOver" preload="auto">
+    <source src="assets/audio/gameover.wav" type="audio/wav" />
+  </audio>
+
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal" hidden aria-hidden="true" role="dialog" aria-label="Settings">
+    <div class="modalCard">
+      <div class="modalHeader">
+        <div class="modalTitle">Settings</div>
+        <button id="btnCloseSettings" class="iconBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="settingRow">
+          <div class="settingLabel">Master Volume</div>
+          <div class="settingControl">
+            <input id="masterVol" type="range" min="0" max="100" value="80" />
+            <div id="masterVolVal" class="settingVal">80%</div>
+          </div>
+        </div>
+
+        <div class="settingRow">
+          <div class="settingLabel">Music Volume</div>
+          <div class="settingControl">
+            <input id="musicVol" type="range" min="0" max="100" value="70" />
+            <div id="musicVolVal" class="settingVal">70%</div>
+          </div>
+        </div>
+
+        <div class="settingRow">
+          <div class="settingLabel">SFX Volume</div>
+          <div class="settingControl">
+            <input id="sfxVol" type="range" min="0" max="100" value="60" />
+            <div id="sfxVolVal" class="settingVal">60%</div>
+          </div>
+        </div>
+
+        <div class="settingRow">
+          <div class="settingLabel">Mute All</div>
+          <div class="settingControl">
+            <label class="toggle">
+              <input id="muteAll" type="checkbox" />
+              <span class="toggleTrack"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="hintText" id="audioHint" hidden>
+          Autoplay may be blocked by your browser. Tap anywhere once to enable audio.
+        </div>
+      </div>
+
+      <div class="modalFooter">
+        <button id="btnSettingsDone" class="btnPrimary" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+[hidden]{display:none !important;}
+
+:root{
+  --bg: #0b0b10;
+  --card: rgba(255,255,255,0.06);
+  --card2: rgba(255,255,255,0.09);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.65);
+  --accent: #f5d90a;
+  --stroke: rgba(255,255,255,0.12);
+  --shadow: 0 16px 45px rgba(0,0,0,0.45);
+  --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: radial-gradient(1200px 700px at 20% 0%, rgba(245,217,10,0.13), transparent 60%),
+              radial-gradient(900px 600px at 90% 30%, rgba(141, 96, 255, 0.16), transparent 55%),
+              var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+code{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono";
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.10);
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.app{ min-height: 100%; }
+.screen{ display:none; min-height:100vh; }
+.screen--active{ display:block; }
+
+.menuHeader{
+  padding: 22px 18px 8px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.brand{
+  display:flex; align-items:center; gap:14px;
+}
+.brandMark{
+  width: 42px; height: 42px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(245,217,10,1), rgba(245,217,10,0.35));
+  box-shadow: 0 12px 24px rgba(245,217,10,0.15);
+}
+.title{ font-size: 28px; font-weight: 800; letter-spacing: 0.2px; }
+.subtitle{ font-size: 14px; color: var(--muted); margin-top: 2px; }
+
+.menuContent{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 18px 38px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.card{
+  background: linear-gradient(180deg, var(--card2), var(--card));
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.card h2{ margin: 0 0 10px; font-size: 18px; }
+.muted{ color: var(--muted); margin: 8px 0; line-height: 1.45; }
+
+.variants{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  margin: 10px 0 12px;
+}
+.variantCard{
+  display:flex; gap: 12px; align-items: center;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.15);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+.variantCard:hover{ transform: translateY(-1px); border-color: rgba(245,217,10,0.35); background: rgba(0,0,0,0.22); }
+.variantCard input{ accent-color: var(--accent); }
+
+.variantPreview{
+  width: 56px; height: 56px; border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.variantPreview--classic::before{
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(90deg, #f5d90a, #11b0ff, #ff3a3a, #57cc5a, #f1b600, #ff7dff, #8d60ff);
+}
+.variantPreview--gems{
+  background: url("assets/variants/gems/yellow.png") center/cover no-repeat;
+}
+.variantMeta{ display:flex; flex-direction:column; gap: 2px; }
+.variantName{ font-weight: 800; }
+.variantDesc{ font-size: 12px; color: var(--muted); }
+
+.row{ display:flex; gap: 10px; align-items:center; margin-top: 10px; flex-wrap: wrap; }
+
+.btn{
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(0,0,0,0.20);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.24); background: rgba(0,0,0,0.30); }
+.btn:active{ transform: translateY(0px); }
+.btn--primary{
+  background: linear-gradient(135deg, rgba(245,217,10,1), rgba(245,217,10,0.55));
+  color: #101012;
+  border-color: rgba(245,217,10,0.30);
+}
+.btn--primary:hover{ border-color: rgba(245,217,10,0.50); }
+.btn--ghost{ background: transparent; }
+
+.btn--icon{
+  width: 42px; height: 42px;
+  display:grid; place-items:center;
+  padding: 0;
+  border-radius: 14px;
+}
+
+.menuStats{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+}
+.stat{
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.04);
+}
+.statLabel{ font-size: 12px; color: var(--muted); }
+.statValue{ font-size: 18px; font-weight: 900; margin-top: 2px; }
+
+.audioRow{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.audioBlock{
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.04);
+}
+.audioLabel{ font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+.footer{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 18px 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.topBar{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display:flex; align-items:center; gap: 12px;
+  padding: 12px;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+.topBarTitle{ display:flex; flex-direction:column; gap: 2px; flex: 1; min-width: 0; }
+.topBarName{ font-weight: 900; letter-spacing: 0.2px; }
+.topBarMeta{ font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.gameLayout{
+  padding: 12px;
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.boardWrap{
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(0,0,0,0.25);
+  box-shadow: var(--shadow);
+  max-width: min(520px, 92vw);
+  margin: 0 auto;
+}
+
+canvas{ display:block; width: 100%; height: auto; }
+
+.touchHint{
+  position:absolute;
+  left: 12px; bottom: 12px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.78);
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 8px 10px;
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+
+.overlay{
+  position:absolute; inset:0;
+  display:grid; place-items:center;
+  background: rgba(0,0,0,0.55);
+}
+.overlayCard{
+  width: min(420px, 92%);
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: var(--shadow);
+}
+.overlayCard h2{ margin: 0 0 6px; }
+
+.sidePanel{
+  width: min(520px, 92vw);
+  margin: 0 auto;
+}
+
+.panelCard{
+  background: linear-gradient(180deg, var(--card2), var(--card));
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.panelRow{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.panelStat{
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: rgba(0,0,0,0.12);
+}
+.panelLabel{ font-size: 12px; color: var(--muted); }
+.panelValue{ font-size: 20px; font-weight: 900; margin-top: 2px; }
+
+.miniTitle{
+  margin: 12px 0 8px;
+  font-weight: 900;
+  letter-spacing: 0.15px;
+  color: rgba(255,255,255,0.88);
+}
+
+.controlsList{
+  margin: 0; padding-left: 18px;
+  color: rgba(255,255,255,0.80);
+  line-height: 1.55;
+}
+
+.mobileControls{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 10px;
+}
+.ctl{
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.25);
+  color: var(--text);
+  padding: 14px 10px;
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+.ctl:active{ transform: translateY(1px); }
+.ctl--wide{ grid-column: 1 / -1; background: rgba(245,217,10,0.14); border-color: rgba(245,217,10,0.25); color: rgba(255,255,255,0.95); }
+
+.modal{
+  position: fixed; inset: 0;
+  display:grid; place-items:center;
+  background: rgba(0,0,0,0.65);
+  z-index: 50;
+}
+.modalCard{
+  width: min(620px, 92vw);
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: var(--shadow);
+}
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.modalCard h3{ margin: 10px 0 6px; }
+
+@media (min-width: 900px){
+  .menuContent{ grid-template-columns: 1.1fr 0.9fr; }
+  .audioRow{ grid-template-columns: 1fr 1fr; }
+
+  .gameLayout{
+    grid-template-columns: 1.1fr 0.9fr;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .boardWrap{ margin: 0; max-width: unset; }
+  .sidePanel{ margin: 0; width: auto; }
+  .grid2{ grid-template-columns: 1fr 1fr; }
+}
+
+
+.modal[hidden]{display:none !important;}
+
+body.inGame{ overflow:hidden; }
+
+/* FIT_TO_VIEWPORT_V11 */
+#screenGame {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.gameLayout {
+  height: calc(100vh - var(--topbar-h, 68px));
+  overflow: hidden;
+}
+
+.boardWrap {
+  height: 100%;
+  max-height: calc(100vh - var(--topbar-h, 68px));
+}
+
+@media (max-width: 899px){
+  /* Mobile: keep page from scrolling; side panel can scroll internally if needed */
+  .gameLayout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+  .sidePanel {
+    max-height: 32vh;
+    overflow: auto;
+  }
+}
+
+
+/* MOBILE_LAYOUT_V12 */
+/* Next preview sizing (prevents 'zoomed' look on desktop) */
+#nextCanvas {
+  width: 180px;
+  height: 180px;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px){
+  /* Keep preview compact on wide screens */
+  #nextCanvas {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* Mobile: fixed bottom HUD + controls, board fits above without scrolling */
+@media (max-width: 899px){
+  .gameLayout {
+    height: calc(100vh - var(--topbar-h, 68px));
+    padding-bottom: calc(var(--mobile-hud-h, 210px) + 10px);
+  }
+
+  .sidePanel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255,255,255,0.10);
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .sidePanel .panelCard:first-child {
+    padding: 10px 12px;
+  }
+
+  /* Compact stats */
+  .panelRow {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .panelStat {
+    padding: 8px 10px;
+    border-radius: 14px;
+  }
+  .panelValue {
+    font-size: 18px;
+  }
+
+  /* Hide long control list on mobile */
+  .controlsList {
+    display: none;
+  }
+
+  .miniTitle {
+    margin: 8px 0 6px;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  #nextCanvas {
+    width: 120px;
+    height: 120px;
+  }
+
+  .mobileControls {
+    margin-top: 10px;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 8px;
+  }
+  .ctl {
+    padding: 12px 8px;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+
+  /* Board wrapper should use remaining height above fixed HUD */
+  .boardWrap {
+    max-height: calc(100vh - var(--topbar-h, 68px) - var(--mobile-hud-h, 210px) - 22px);
+  }
+}
+
+
+/* MOBILE_LAYOUT_V13 */
+/* HUD compact block (stats + next) */
+.hudCompact{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: start;
+}
+.hudNext{
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 10px 10px 12px;
+  background: rgba(0,0,0,0.12);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  min-width: 170px;
+}
+.hudNextLabel{
+  font-size: 12px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+/* Canvas is sized by CSS; JS renders at correct DPR */
+#nextCanvas{
+  width: 160px;
+  height: 160px;
+  display:block;
+}
+
+/* Desktop: keep next panel clean and not overly large */
+@media (min-width: 900px){
+  #nextCanvas{ width: 160px; height: 160px; }
+  .hudNext{ min-width: 180px; }
+}
+
+/* Mobile: place a tiny HUD panel under the board (no page scroll).
+   The control buttons stay below the HUD. */
+@media (max-width: 899px){
+  /* Override the previous fixed-bottom sidePanel behavior */
+  .sidePanel{
+    position: static !important;
+    width: min(520px, 92vw) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-top: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .gameLayout{
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    height: calc(100vh - var(--topbar-h, 68px));
+    padding-bottom: 12px !important;
+    gap: 10px;
+  }
+
+  /* Make the stats+next card as small as possible */
+  .sidePanel .panelCard:first-child{
+    padding: 10px 10px;
+  }
+  .hudCompact{
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .panelRow{
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .panelStat{
+    padding: 7px 8px;
+    border-radius: 12px;
+  }
+  .panelLabel{
+    font-size: 11px;
+  }
+  .panelValue{
+    font-size: 16px;
+  }
+
+  .hudNext{
+    min-width: 120px;
+    padding: 8px 8px 10px;
+    border-radius: 12px;
+  }
+  .hudNextLabel{
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+  #nextCanvas{
+    width: 96px;
+    height: 96px;
+  }
+
+  /* Keep buttons compact */
+  .mobileControls{
+    margin-top: 8px;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 8px;
+  }
+  .ctl{
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  /* Hide desktop control list */
+  .controlsList{ display:none; }
+}
+
+
+/* LAYOUT_V14 */
+/* New structure: HUD + Board + Controls are siblings in .gameLayout */
+@media (min-width: 900px){
+  .gameLayout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "board hud"
+      "board controls";
+    gap: 12px;
+    align-items: start;
+  }
+  .boardWrap { grid-area: board; }
+  .hudSection { grid-area: hud; }
+  .controlSection { grid-area: controls; }
+}
+
+@media (max-width: 899px){
+  .gameLayout {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "hud"
+      "board"
+      "controls";
+    height: calc(100vh - var(--topbar-h, 68px));
+    gap: 10px;
+    padding-bottom: 12px !important;
+  }
+  .hudSection { grid-area: hud; width: min(520px, 92vw); margin: 0 auto; }
+  .boardWrap { grid-area: board; }
+  .controlSection { grid-area: controls; width: min(520px, 92vw); margin: 0 auto; }
+
+  /* Tiny HUD: sits right under top bar */
+  .hudSection .panelCard {
+    padding: 8px 10px;
+  }
+  .hudCompact { gap: 8px; }
+  .panelRow { gap: 6px; margin-bottom: 6px; }
+  .panelStat { padding: 6px 7px; border-radius: 12px; }
+  .panelLabel { font-size: 10px; }
+  .panelValue { font-size: 15px; }
+
+  .hudNext {
+    min-width: 106px;
+    padding: 7px 7px 8px;
+    border-radius: 12px;
+  }
+  .hudNextLabel {
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+  #nextCanvas {
+    width: 88px;
+    height: 88px;
+  }
+
+  /* Controls card compact */
+  .controlSection .panelCard.mobileControls {
+    padding: 10px 10px;
+  }
+  .mobileControls {
+    margin-top: 0;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 8px;
+  }
+  .ctl { padding: 12px 8px; font-size: 14px; }
+  .ctl--wide { grid-column: 1 / -1; }
+
+  /* Ensure board fits remaining space */
+  .boardWrap {
+    max-height: calc(100vh - var(--topbar-h, 68px) - 188px);
+  }
+
+  /* No long list on mobile */
+  .controlsList{ display:none; }
+}
+
+/* SETTINGS_UI_V15 */
+.btnGhost{
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.92);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btnGhost:hover{ background: rgba(255,255,255,0.12); }
+
+.modalHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.modalTitle{
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+.modalBody{ display:flex; flex-direction:column; gap: 14px; }
+.modalFooter{ display:flex; justify-content:flex-end; margin-top: 14px; }
+
+.settingRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+}
+.settingLabel{
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.85);
+}
+.settingControl{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  width: 62%;
+}
+.settingControl input[type="range"]{ width: 100%; }
+.settingVal{
+  min-width: 44px;
+  text-align:right;
+  font-size: 12px;
+  color: rgba(255,255,255,0.75);
+  font-weight: 800;
+}
+
+.toggle{
+  position: relative;
+  display:inline-block;
+  width: 46px;
+  height: 26px;
+}
+.toggle input{ display:none; }
+.toggleTrack{
+  position:absolute; inset:0;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 999px;
+  transition: 160ms ease;
+}
+.toggleTrack::after{
+  content:"";
+  position:absolute;
+  top: 3px; left: 3px;
+  width: 20px; height: 20px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 999px;
+  transition: 160ms ease;
+}
+.toggle input:checked + .toggleTrack{ background: rgba(255,255,255,0.18); }
+.toggle input:checked + .toggleTrack::after{ transform: translateX(20px); }
+
+.hintText{
+  font-size: 12px;
+  color: rgba(255,255,255,0.72);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+@media (max-width: 899px){
+  .settingControl{ width: 60%; }
+}
+
+
+/* MOBILE_FIX_V162 */
+.boardWrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ensure overlays (Pause/Game Over) are visible above HUD/controls on mobile */
+.overlay{
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
